@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="PDF Forensic Comparator">
+<title>PDF Forensic Comparison Report · {{ job_id }}</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel2:#f1f3f6; --text:#1b1f24; --muted:#5f6b7a; --border:#dde2e8;
+  --accent:#3056d3; --accent-soft:rgba(48,86,211,.10); --shadow:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+  --critical:#dc2626; --major:#ea580c; --minor:#ca8a04; --info:#2563eb;
+  --added:#16a34a; --removed:#dc2626; --modified:#d97706; --moved:#2563eb; --anomaly:#9333ea;
+  --ins-bg:rgba(22,163,74,.18); --del-bg:rgba(220,38,38,.18); --code:#0f172a;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1318; --panel:#171c23; --panel2:#1e252e; --text:#e6e9ee; --muted:#95a1b2; --border:#2b343f;
+    --accent:#7c9cff; --accent-soft:rgba(124,156,255,.14); --shadow:0 1px 2px rgba(0,0,0,.4);
+    --ins-bg:rgba(34,197,94,.22); --del-bg:rgba(248,113,113,.22); --code:#e2e8f0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --panel:#171c23; --panel2:#1e252e; --text:#e6e9ee; --muted:#95a1b2; --border:#2b343f;
+  --accent:#7c9cff; --accent-soft:rgba(124,156,255,.14); --shadow:0 1px 2px rgba(0,0,0,.4);
+  --ins-bg:rgba(34,197,94,.22); --del-bg:rgba(248,113,113,.22); --code:#e2e8f0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+nav.top{position:sticky;top:0;z-index:20;display:flex;gap:4px;align-items:center;padding:10px 24px;background:var(--panel);border-bottom:1px solid var(--border)}
+nav.top .brand{font-weight:700;margin-right:16px;white-space:nowrap}
+nav.top a{padding:6px 10px;border-radius:6px;color:var(--muted);font-weight:500;white-space:nowrap}
+nav.top a:hover{background:var(--panel2);color:var(--text);text-decoration:none}
+nav.top .spacer{flex:1}
+nav.top .links{display:flex;gap:2px;overflow-x:auto}
+main{max-width:1500px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 4px} h2{font-size:18px;margin:0} h3{font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:12px} .nowrap{white-space:nowrap}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);margin:0 0 20px}
+details.section>summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;user-select:none}
+details.section>summary::-webkit-details-marker{display:none}
+details.section>summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
+details.section[open]>summary::before{transform:rotate(45deg)}
+details.section>summary .count{margin-left:auto;color:var(--muted);font-size:13px}
+.section-body{padding:0 18px 18px}
+.header-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px}
+.kv{background:var(--panel2);border-radius:8px;padding:10px 12px}
+.kv .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)} .kv .v{font-weight:600;word-break:break-all}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:var(--panel2);position:sticky;top:0}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:8px}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;line-height:18px;white-space:nowrap;border:1px solid transparent}
+.sev-critical{background:rgba(220,38,38,.14);color:var(--critical);border-color:rgba(220,38,38,.35)}
+.sev-major{background:rgba(234,88,12,.14);color:var(--major);border-color:rgba(234,88,12,.35)}
+.sev-minor{background:rgba(202,138,4,.14);color:var(--minor);border-color:rgba(202,138,4,.35)}
+.sev-info{background:rgba(37,99,235,.14);color:var(--info);border-color:rgba(37,99,235,.35)}
+.ct{border-color:var(--border);background:var(--panel2);color:var(--text)}
+.ct::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--muted)}
+.ct-added::before{background:var(--added)} .ct-removed::before{background:var(--removed)} .ct-modified::before{background:var(--modified)} .ct-moved::before{background:var(--moved)} .ct-anomaly::before{background:var(--anomaly)}
+.cat{background:var(--accent-soft);color:var(--accent)}
+.base-badge{background:var(--accent);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:4px 0 16px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:16px}
+.comp-card{border:1px solid var(--border);border-radius:10px;padding:16px;background:var(--panel)}
+.comp-card .top{display:flex;gap:16px;align-items:center}
+.comp-card .title{font-weight:600;word-break:break-word}
+.gauge{flex:none;width:104px;height:104px;position:relative}
+.gauge .ring{position:absolute;inset:0;border-radius:50%}
+.gauge .ring::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--panel)}
+.gauge .gval{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.gauge .gval small{font-size:10px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sevrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 10px}
+.sevbox{border-radius:8px;padding:6px 8px;text-align:center;border-width:1px;border-style:solid}
+.sevbox b{display:block;font-size:18px}
+.sevbox span{font-size:10px;line-height:1.2;display:block}
+.bars{display:grid;grid-template-columns:110px 1fr 40px;gap:4px 8px;align-items:center;font-size:12px}
+.bar{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.metrics{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.metrics span{background:var(--panel2);border-radius:6px;padding:2px 8px;font-size:12px}
+.matrix td,.matrix th{text-align:center;border:1px solid var(--border)}
+.matrix td.cell{font-weight:600;min-width:90px}
+.matrix td.self{background:repeating-linear-gradient(45deg,var(--panel2),var(--panel2) 6px,transparent 6px,transparent 12px)}
+.matrix th.rowh{text-align:right}
+.matrix .sub{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.agree td.yes{color:var(--added);font-weight:700;text-align:center} .agree td.no{color:var(--muted);text-align:center}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;background:var(--panel2);border-radius:8px;margin-bottom:12px;position:sticky;top:52px;z-index:5;border:1px solid var(--border)}
+.filters select,.filters input[type=search]{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 8px;font:inherit;font-size:13px}
+.filters input[type=search]{min-width:220px;flex:1}
+.filters label{font-size:13px;display:inline-flex;align-items:center;gap:4px}
+.btn{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{cursor:pointer;user-select:none;border-radius:999px;padding:3px 10px;font-size:12px;border:1px solid var(--border);background:var(--panel)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#resultCount{margin-left:auto;font-size:13px;color:var(--muted)}
+table.evidence{table-layout:fixed}
+table.evidence td{font-size:13px}
+table.evidence col.c-id{width:120px} table.evidence col.c-meta{width:150px} table.evidence col.c-title{width:22%} table.evidence col.c-vals{width:34%}
+tr.drow:hover>td{background:var(--accent-soft)}
+tr.drow.hidden,tr.xrow.hidden{display:none}
+tr.drow:target>td{animation:flash 1.4s ease-out}
+@keyframes flash{0%{background:rgba(245,158,11,.45)}100%{background:transparent}}
+.dtitle{font-weight:600;word-break:break-word}
+.desc{color:var(--muted);font-size:12px;margin-top:2px;word-break:break-word}
+.loc{font-size:11px;color:var(--muted);margin-top:6px;word-break:break-all}
+.loc b{color:var(--text);font-weight:600}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.val{background:var(--panel2);border-radius:6px;padding:6px 8px;max-height:260px;overflow:auto;border:1px solid var(--border)}
+.val .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px;font-family:system-ui,sans-serif}
+.val pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:12px;color:var(--code)}
+ins{background:var(--ins-bg);color:inherit;text-decoration:none;border-bottom:2px solid var(--added);border-radius:2px}
+del{background:var(--del-bg);color:inherit;text-decoration:line-through;text-decoration-color:var(--removed);border-radius:2px}
+.trunc{color:var(--muted);font-style:italic;font-family:system-ui,sans-serif}
+.snaps{display:flex;gap:6px;flex-wrap:wrap}
+.snap{flex:1 1 140px;min-width:120px;max-width:340px;border:1px solid var(--border);border-radius:6px;overflow:hidden;background:var(--panel2)}
+.snap .lbl{font-size:10px;padding:2px 6px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border)}
+.snap img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}
+.snap .missing{padding:16px 8px;font-size:11px;color:var(--muted);text-align:center;word-break:break-all}
+.idcell{font-family:var(--mono);font-size:11px;word-break:break-all}
+.idcell .comp{font-family:system-ui,sans-serif;color:var(--muted);margin-top:4px;font-size:11px;word-break:break-word}
+.xbtn{margin-top:6px;font-size:11px;padding:2px 6px}
+tr.xrow td{background:var(--panel2)}
+tr.xrow pre{margin:0;max-height:360px;overflow:auto;font-family:var(--mono);font-size:12px;white-space:pre-wrap;word-break:break-word}
+.shared{margin-top:6px;font-size:11px}
+.al-match{color:var(--added)} .al-modified{color:var(--modified)} .al-inserted{color:var(--added);font-weight:600} .al-deleted{color:var(--removed);font-weight:600}
+.heatgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+.heat{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--panel2)}
+.heat img{display:block;width:100%;cursor:zoom-in}
+.heat .cap{padding:6px 8px;font-size:12px}
+.warn{border-left:3px solid var(--major);background:rgba(234,88,12,.08);padding:8px 12px;border-radius:0 6px 6px 0;margin:6px 0;word-break:break-word}
+.err{border-left:3px solid var(--critical);background:rgba(220,38,38,.08);padding:8px 12px;border-radius:0 6px 6px 0;margin:6px 0;word-break:break-word}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{max-width:1500px;margin:0 auto;padding:16px 24px 40px;color:var(--muted);font-size:12px}
+footer table td{border:none;padding:2px 8px 2px 0}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:100;cursor:zoom-out;padding:24px}
+#lightbox.on{display:flex}
+#lightbox img{max-width:96vw;max-height:90vh;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:4px}
+#lightbox .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+#toTop{position:fixed;right:20px;bottom:20px;z-index:30;display:none}
+@media (max-width:900px){ .vals{grid-template-columns:1fr} table.evidence col.c-id{width:80px} }
+@media print{
+  nav.top,.filters,#toTop,.xbtn{display:none!important}
+  .card{box-shadow:none} .val{max-height:none}
+}
+</style>
+</head>
+<body>
+<nav class="top">
+  <span class="brand">PDF Forensic Report</span>
+  <div class="links">
+    <a href="#overview">Overview</a>
+    <a href="#documents">Documents</a>
+    <a href="#summary">Summary</a>
+    {% if matrix %}<a href="#matrix">Matrix</a>{% endif %}
+    <a href="#evidence">Evidence ({{ total_rows }})</a>
+    <a href="#alignment">Alignment &amp; Visuals</a>
+    <a href="#issues">Warnings{% if warnings or has_errors %} &#9888;{% endif %}</a>
+  </div>
+  <span class="spacer"></span>
+  <button class="btn" id="themeBtn" type="button" title="Toggle light/dark theme">&#9680; Theme</button>
+</nav>
+
+<main>
+<section class="card" id="overview" style="padding:20px">
+  <h1>PDF Forensic Comparison Report</h1>
+  <div class="muted">Job <span class="mono">{{ job_id }}</span> · baseline <b>{{ baseline_name }}</b></div>
+  <div class="header-grid">
+    <div class="kv"><div class="k">Mode</div><div class="v">{{ mode }}</div></div>
+    <div class="kv"><div class="k">Documents</div><div class="v">{{ docs|length }}</div></div>
+    <div class="kv"><div class="k">Comparisons</div><div class="v">{{ comparisons|length }}</div></div>
+    <div class="kv"><div class="k">Differences</div><div class="v">{{ total_rows }}</div></div>
+    {% for sev, n in total_by_sev %}
+    <div class="kv"><div class="k">{{ severity_labels[sev] }}</div><div class="v"><span class="badge sev-{{ sev }}">{{ sev }}</span> {{ n }}</div></div>
+    {% endfor %}
+    <div class="kv"><div class="k">Created</div><div class="v">{{ created_at }}</div></div>
+    <div class="kv"><div class="k">Completed</div><div class="v">{{ completed_at or "—" }}</div></div>
+  </div>
+</section>
+
+<details class="card section" id="documents" open>
+  <summary><h2>Documents</h2><span class="count">{{ docs|length }} files</span></summary>
+  <div class="section-body">
+    <div class="table-wrap"><table>
+      <thead><tr><th>ID</th><th>File</th><th>Pages</th><th>Size</th><th>PDF version</th><th>Encrypted</th><th>SHA-256</th></tr></thead>
+      <tbody>
+      {% for d in docs %}
+        <tr>
+          <td class="mono">{{ d.id }}</td>
+          <td><b>{{ d.filename }}</b> {% if d.baseline %}<span class="badge base-badge">BASELINE</span>{% endif %}
+              {% if d.scanned_pages %}<div class="muted" style="font-size:12px">{{ d.scanned_pages }} image-only page(s)</div>{% endif %}</td>
+          <td>{{ d.pages }}</td>
+          <td class="nowrap" title="{{ d.size_bytes }} bytes">{{ d.size }}</td>
+          <td>{{ d.version }}</td>
+          <td>{{ "yes" if d.encrypted else "no" }}</td>
+          <td class="mono" style="word-break:break-all">{{ d.sha256 }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</details>
+
+<details class="card section" id="summary" open>
+  <summary><h2>Executive summary</h2><span class="count">{{ comparisons|length }} comparison(s)</span></summary>
+  <div class="section-body">
+    <div class="legend">
+      {% for sev in severities %}<span><span class="badge sev-{{ sev }}">{{ sev }}</span> {{ severity_labels[sev] }}</span>{% endfor %}
+    </div>
+    {% if not comparisons %}<div class="empty">No comparisons were produced.</div>{% endif %}
+    <div class="summary-grid">
+    {% for c in comparisons %}
+      <div class="comp-card">
+        <div class="top">
+          <div class="gauge" title="Overall similarity {{ c.similarity|pct(2) }}%">
+            <div class="ring" style="background:conic-gradient({{ c.sim_color }} {{ '%.2f'|format(c.similarity if c.similarity > 0 else 0) }}%, var(--panel2) 0)"></div>
+            <div class="gval">{{ c.similarity|pct(1) }}%<small>similar</small></div>
+          </div>
+          <div style="min-width:0">
+            <div class="title">{{ c.baseline }} <span class="muted">vs</span> {{ c.candidate }}</div>
+            <div class="muted mono" style="margin-top:2px">{{ c.id }}</div>
+            <div style="margin-top:6px">
+              {% if c.identical %}<span class="badge sev-info">byte-identical</span>{% endif %}
+              <span class="badge ct">{{ c.detail_level }}</span>
+              <span class="badge ct">{{ c.total }} differences</span>
+              {% if c.errors %}<span class="badge sev-critical">{{ c.errors|length }} analyzer error(s)</span>{% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="sevrow">
+          {% for sev, n in c.sev_counts %}
+            <div class="sevbox sev-{{ sev }}" title="{{ severity_labels[sev] }}"><b>{{ n }}</b><span>{{ severity_labels[sev] }}</span></div>
+          {% endfor %}
+        </div>
+        {% if c.cat_counts %}
+        <div class="bars">
+          {% for cat, n, w in c.cat_counts %}
+            <span>{{ cat }}</span><span class="bar"><i style="width:{{ w }}%"></i></span><span class="mono" style="text-align:right">{{ n }}</span>
+          {% endfor %}
+        </div>
+        {% else %}<div class="muted">No differences detected.</div>{% endif %}
+        {% if c.metrics %}
+        <div class="metrics">
+          {% for k, v in c.metrics %}<span>{{ k }}: <b>{{ '%.4f'|format(v) if v is number else v }}</b></span>{% endfor %}
+        </div>
+        {% endif %}
+        {% if c.align_counts %}
+        <div class="metrics">
+          {% for k, v in c.align_counts.items() %}<span class="al-{{ k }}">pages {{ k }}: <b>{{ v }}</b></span>{% endfor %}
+        </div>
+        {% endif %}
+        <div style="margin-top:10px"><a href="#evidence" data-jump-comp="{{ c.id }}">View evidence &rarr;</a></div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+</details>
+
+{% if matrix %}
+<details class="card section" id="matrix" open>
+  <summary><h2>Multi-file matrix</h2><span class="count">{{ matrix.docs|length }} &times; {{ matrix.docs|length }}</span></summary>
+  <div class="section-body">
+    <div class="table-wrap"><table class="matrix">
+      <thead><tr><th></th>{% for d in matrix.docs %}<th title="{{ d.name }}">{{ d.name|truncate(28, True) }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for r in matrix.rows %}
+        <tr><th class="rowh" title="{{ r.name }}">{{ r.name|truncate(28, True) }}</th>
+        {% for cell in r.cells %}
+          {% if cell.self %}<td class="self"></td>
+          {% elif cell.missing %}<td class="muted">—</td>
+          {% else %}
+          <td class="cell" style="background:{{ cell.bg }}">
+            {% if cell.comparison_id %}<a href="#evidence" data-jump-comp="{{ cell.comparison_id }}" style="color:inherit">{{ cell.similarity|pct(1) }}%</a>{% else %}{{ cell.similarity|pct(1) }}%{% endif %}
+            <span class="sub">{{ cell.diff_count }} diffs · {{ cell.critical }} critical</span>
+          </td>
+          {% endif %}
+        {% endfor %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% if agreement %}
+    <h3 style="margin-top:20px">Candidate agreement <span class="muted" style="font-weight:400">— baseline differences by signature and which candidates exhibit them ({{ agreement.shared_all }} shared by all candidates{% if agreement.truncated %}; showing {{ agreement.rows|length }} of {{ agreement.total }}{% endif %})</span></h3>
+    <div class="filters" style="position:static"><input type="search" id="agreeSearch" placeholder="Filter signatures…"><label><input type="checkbox" id="agreeShared"> only shared by 2+</label></div>
+    <div class="table-wrap" style="max-height:520px"><table class="agree" id="agreeTable">
+      <thead><tr><th>Signature</th><th>Title</th><th>Category</th><th>Severity</th>{% for c in agreement.candidates %}<th title="{{ c.name }}">{{ c.name|truncate(22, True) }}</th>{% endfor %}<th>#</th></tr></thead>
+      <tbody>
+      {% for r in agreement.rows %}
+        <tr data-count="{{ r.count }}" data-search="{{ (r.title ~ ' ' ~ r.category ~ ' ' ~ r.signature)|lower }}">
+          <td class="mono">{{ r.signature }}</td><td>{{ r.title }}</td><td><span class="badge cat">{{ r.category }}</span></td>
+          <td><span class="badge sev-{{ r.severity }}">{{ r.severity }}</span></td>
+          {% for p in r.present %}<td class="{{ 'yes' if p else 'no' }}">{{ '✓' if p else '·' }}</td>{% endfor %}
+          <td class="mono">{{ r.count }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% endif %}
+  </div>
+</details>
+{% endif %}
+
+<details class="card section" id="evidence" open>
+  <summary><h2>Itemized evidence</h2><span class="count">{{ total_rows }} item(s)</span></summary>
+  <div class="section-body">
+    <div class="filters" id="filters">
+      <select id="fComp" aria-label="Comparison">
+        <option value="">All comparisons</option>
+        {% for c in comparisons %}<option value="{{ c.id }}">{{ c.label }}</option>{% endfor %}
+      </select>
+      <select id="fCat" aria-label="Category">
+        <option value="">All categories</option>
+        {% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+      <select id="fType" aria-label="Change type">
+        <option value="">All change types</option>
+        {% for c in change_types %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+      </select>
+      <div class="chips" id="fSev">
+        {% for s in severities %}<span class="chip on" data-sev="{{ s }}" title="{{ severity_labels[s] }}">{{ s }}</span>{% endfor %}
+      </div>
+      <input type="search" id="fText" placeholder="Search title, values, location, id…" aria-label="Search">
+      <select id="fSort" aria-label="Sort">
+        <option value="default">Sort: comparison / severity</option>
+        <option value="severity">Sort: severity</option>
+        <option value="category">Sort: category</option>
+        <option value="page">Sort: page</option>
+        <option value="title">Sort: title</option>
+      </select>
+      <label><input type="checkbox" id="fSnap"> with snapshots</label>
+      <button class="btn" type="button" id="expandAll">Expand details</button>
+      <button class="btn" type="button" id="resetF">Reset</button>
+      <span id="resultCount"></span>
+    </div>
+    {% if not rows %}
+      <div class="empty">No differences were detected.</div>
+    {% else %}
+    <table class="evidence" id="evTable">
+      <colgroup><col class="c-id"><col class="c-meta"><col class="c-title"><col class="c-vals"><col></colgroup>
+      <thead><tr><th>ID</th><th>Classification</th><th>Title &amp; location</th><th>Before vs after</th><th>Snapshots</th></tr></thead>
+      <tbody>
+      {% for r in rows %}
+        <tr class="drow" id="d-{{ r.id }}" data-idx="{{ loop.index0 }}" data-comp="{{ r.comparison_id }}" data-cat="{{ r.category }}" data-sev="{{ r.severity }}"
+            data-type="{{ r.change_type }}" data-rank="{{ r.severity_rank }}" data-page="{{ r.page_sort }}" data-title="{{ r.title|lower }}"
+            data-snap="{{ 1 if r.snapshots else 0 }}" data-search="{{ r.search }}">
+          <td class="idcell"><a href="#d-{{ r.id }}">{{ r.id }}</a>
+            <div class="comp">{{ r.comparison_label }}</div>
+            {% if r.details %}<button class="btn xbtn" type="button" data-x="{{ r.id }}">details &#9656;</button>{% endif %}
+          </td>
+          <td>
+            <div><span class="badge sev-{{ r.severity }}" title="{{ severity_labels.get(r.severity, r.severity) }}">{{ r.severity }}</span></div>
+            <div style="margin-top:4px"><span class="badge cat">{{ r.category }}</span></div>
+            <div style="margin-top:4px"><span class="badge ct ct-{{ r.change_type }}">{{ r.change_type }}</span></div>
+            <div class="muted" style="font-size:11px;margin-top:4px">{{ r.analyzer }}{% if r.confidence < 1 %} · conf {{ '%.2f'|format(r.confidence) }}{% endif %}</div>
+          </td>
+          <td>
+            <div class="dtitle">{{ r.title }}</div>
+            {% if r.description %}<div class="desc">{{ r.description }}</div>{% endif %}
+            {% if r.b_loc %}<div class="loc"><b>Baseline:</b> {{ r.b_loc }}</div>{% endif %}
+            {% if r.c_loc %}<div class="loc"><b>Candidate:</b> {{ r.c_loc }}</div>{% endif %}
+            {% if r.shared_with %}<div class="shared"><span class="muted">Also in:</span> {{ r.shared_with|join(", ") }}</div>{% endif %}
+          </td>
+          <td>
+            {% if r.has_values or r.char_diff %}
+            <div class="vals">
+              <div class="val"><div class="lbl">Before{% if r.char_diff %} · char diff{% endif %}</div><pre>{{ r.before_html }}</pre></div>
+              <div class="val"><div class="lbl">After</div><pre>{{ r.after_html }}</pre></div>
+            </div>
+            {% else %}<span class="muted">—</span>{% endif %}
+          </td>
+          <td>
+            {% if r.snapshots %}
+            <div class="snaps">
+              {% for s in r.snapshots %}
+                <div class="snap"><div class="lbl">{{ s.label }}</div>
+                {% if s.uri %}<img loading="lazy" src="{{ s.uri }}" alt="{{ s.label }} snapshot {{ r.id }}" data-cap="{{ r.id }} · {{ s.label }} · {{ r.title }}">
+                {% else %}<div class="missing">{{ s.name }}<br>(not embedded)</div>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+            {% else %}<span class="muted">—</span>{% endif %}
+          </td>
+        </tr>
+        {% if r.details %}
+        <tr class="xrow" data-for="{{ r.id }}" hidden><td colspan="5">
+          <div class="muted" style="font-size:11px;margin-bottom:4px">Signature <span class="mono">{{ r.signature }}</span> · evidence details{% if r.details_cut %} (truncated){% endif %}</div>
+          <pre>{{ r.details }}</pre>
+        </td></tr>
+        {% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+    <div class="empty" id="noMatch" hidden>No differences match the current filters.</div>
+    {% endif %}
+  </div>
+</details>
+
+<details class="card section" id="alignment">
+  <summary><h2>Page alignment &amp; visual similarity</h2><span class="count">{{ comparisons|length }} comparison(s)</span></summary>
+  <div class="section-body">
+  {% for c in comparisons %}
+    <details class="section" style="border:1px solid var(--border);border-radius:8px;margin-bottom:12px" {% if loop.first %}open{% endif %}>
+      <summary><h3 style="margin:0">{{ c.label }}</h3><span class="count">{{ c.alignment|length }} rows · {{ c.visuals|length }} page visuals</span></summary>
+      <div class="section-body">
+        {% if c.alignment %}
+        <div class="table-wrap" style="max-height:420px"><table>
+          <thead><tr><th>#</th><th>Baseline page</th><th>Candidate page</th><th>Kind</th><th>Similarity</th></tr></thead>
+          <tbody>
+          {% for a in c.alignment %}
+            <tr><td class="muted">{{ loop.index }}</td><td>{{ a.b if a.b is not none else "—" }}</td><td>{{ a.c if a.c is not none else "—" }}</td>
+                <td class="al-{{ a.kind }}">{{ a.kind }}</td><td class="mono">{{ '%.4f'|format(a.similarity) }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+        {% else %}<div class="muted">No alignment data.</div>{% endif %}
+        {% if c.visuals %}
+        <div class="table-wrap" style="margin-top:12px;max-height:420px"><table>
+          <thead><tr><th>Baseline page</th><th>Candidate page</th><th>SSIM</th><th>Changed pixels</th><th>Regions</th></tr></thead>
+          <tbody>
+          {% for v in c.visuals %}
+            <tr><td>{{ v.b }}</td><td>{{ v.c }}</td><td class="mono">{{ '%.5f'|format(v.ssim) }}</td><td class="mono">{{ '%.4f'|format(v.ratio * 100) }}%</td><td>{{ v.regions }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table></div>
+        {% set heats = c.visuals|selectattr("heatmap")|list %}
+        {% if heats %}
+        <div class="heatgrid">
+          {% for v in heats %}
+            <div class="heat">
+              {% if v.uri %}<img loading="lazy" src="{{ v.uri }}" alt="Heatmap page {{ v.b }}/{{ v.c }}" data-cap="Heatmap · {{ c.label }} · baseline p.{{ v.b }} / candidate p.{{ v.c }}">{% else %}<div class="empty">{{ v.heatmap }} (not embedded)</div>{% endif %}
+              <div class="cap">p.{{ v.b }} &harr; p.{{ v.c }} · SSIM {{ '%.4f'|format(v.ssim) }} · {{ v.regions }} region(s)</div>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+        {% endif %}
+      </div>
+    </details>
+  {% endfor %}
+  </div>
+</details>
+
+<details class="card section" id="issues" {% if warnings or has_errors %}open{% endif %}>
+  <summary><h2>Analyzer errors &amp; warnings</h2><span class="count">{{ warnings|length }} warning(s)</span></summary>
+  <div class="section-body">
+    {% for c in comparisons %}{% for e in c.errors %}
+      <div class="err"><b>{{ e.analyzer }}</b> <span class="muted">({{ c.label }})</span>: {{ e.message }}</div>
+    {% endfor %}{% endfor %}
+    {% for w in warnings %}<div class="warn">{{ w }}</div>{% endfor %}
+    {% if not has_errors and not warnings %}<div class="muted">No analyzer errors or warnings.</div>{% endif %}
+    <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Comparison options</summary><pre class="mono" style="white-space:pre-wrap">{{ options_json }}</pre></details>
+  </div>
+</details>
+</main>
+
+<footer>
+  <table>
+    <tr><td>Schema version</td><td class="mono">{{ schema_version }}</td></tr>
+    <tr><td>Report generated</td><td class="mono">{{ generated_at }}</td></tr>
+    <tr><td>Job</td><td class="mono">{{ job_id }}</td></tr>
+    {% for d in docs %}<tr><td>SHA-256 · {{ d.filename }}</td><td class="mono" style="word-break:break-all">{{ d.sha256 }}</td></tr>{% endfor %}
+  </table>
+</footer>
+
+<div id="lightbox" role="dialog" aria-modal="true"><img alt=""><div class="cap"></div></div>
+<button class="btn" id="toTop" type="button" title="Back to top">&uarr; Top</button>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Theme toggle (persisted when storage is available)
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("pdfcmp-report-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  $("#themeBtn").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("pdfcmp-report-theme", next); } catch (e) {}
+  });
+
+  // Lightbox for embedded images
+  var lb = $("#lightbox"), lbImg = $("#lightbox img"), lbCap = $("#lightbox .cap");
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if (t && t.tagName === "IMG" && t.closest && t.closest(".snap, .heat")) {
+      lbImg.src = t.src; lbCap.textContent = t.getAttribute("data-cap") || ""; lb.classList.add("on");
+    }
+  });
+  lb.addEventListener("click", function(){ lb.classList.remove("on"); lbImg.removeAttribute("src"); });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") lb.classList.remove("on"); });
+
+  var toTop = $("#toTop");
+  window.addEventListener("scroll", function(){ toTop.style.display = window.scrollY > 800 ? "block" : "none"; }, {passive: true});
+  toTop.addEventListener("click", function(){ window.scrollTo(0, 0); });
+
+  // Evidence filters
+  var table = $("#evTable");
+  var tbody = table ? table.tBodies[0] : null;
+  var rows = $$("#evTable tr.drow");
+  var extra = {};
+  $$("#evTable tr.xrow").forEach(function(x){ extra[x.getAttribute("data-for")] = x; });
+  var fComp = $("#fComp"), fCat = $("#fCat"), fType = $("#fType"), fText = $("#fText"), fSnap = $("#fSnap"), fSort = $("#fSort");
+  var sevOn = {}; $$("#fSev .chip").forEach(function(c){ sevOn[c.getAttribute("data-sev")] = true; });
+  var countEl = $("#resultCount"), noMatch = $("#noMatch");
+
+  function apply(){
+    if (!rows.length) { countEl.textContent = "0 items"; return; }
+    var comp = fComp.value, cat = fCat.value, typ = fType.value, snap = fSnap.checked;
+    var terms = fText.value.toLowerCase().split(/\s+/).filter(Boolean);
+    var shown = 0;
+    rows.forEach(function(r){
+      var ok = (!comp || r.getAttribute("data-comp") === comp)
+        && (!cat || r.getAttribute("data-cat") === cat)
+        && (!typ || r.getAttribute("data-type") === typ)
+        && sevOn[r.getAttribute("data-sev")] !== false
+        && (!snap || r.getAttribute("data-snap") === "1");
+      if (ok && terms.length) {
+        var hay = r.getAttribute("data-search") || "";
+        for (var i = 0; i < terms.length; i++) { if (hay.indexOf(terms[i]) < 0) { ok = false; break; } }
+      }
+      r.classList.toggle("hidden", !ok);
+      var x = extra[r.id.slice(2)]; if (x) x.classList.toggle("hidden", !ok);
+      if (ok) shown++;
+    });
+    countEl.textContent = shown + " of " + rows.length + " shown";
+    if (noMatch) noMatch.hidden = shown !== 0;
+  }
+  function num(r, a){ return +r.getAttribute(a); }
+  var sortKeys = {
+    "default": function(r){ return [r.getAttribute("data-comp"), num(r, "data-rank"), num(r, "data-page"), num(r, "data-idx")]; },
+    "severity": function(r){ return [num(r, "data-rank"), r.getAttribute("data-cat"), num(r, "data-page"), num(r, "data-idx")]; },
+    "category": function(r){ return [r.getAttribute("data-cat"), num(r, "data-rank"), num(r, "data-page"), num(r, "data-idx")]; },
+    "page": function(r){ return [num(r, "data-page"), r.getAttribute("data-comp"), num(r, "data-rank"), num(r, "data-idx")]; },
+    "title": function(r){ return [r.getAttribute("data-title"), num(r, "data-idx")]; }
+  };
+  function sortRows(){
+    if (!tbody) return;
+    var key = sortKeys[fSort.value] || sortKeys["default"];
+    var keyed = rows.map(function(r){ return {r: r, k: key(r)}; });
+    keyed.sort(function(a, b){
+      for (var i = 0; i < a.k.length; i++) { if (a.k[i] < b.k[i]) return -1; if (a.k[i] > b.k[i]) return 1; }
+      return 0;
+    });
+    var frag = document.createDocumentFragment();
+    keyed.forEach(function(o){ frag.appendChild(o.r); var x = extra[o.r.id.slice(2)]; if (x) frag.appendChild(x); });
+    tbody.appendChild(frag);
+    rows = keyed.map(function(o){ return o.r; });
+  }
+  var debounce;
+  fText.addEventListener("input", function(){ clearTimeout(debounce); debounce = setTimeout(apply, 120); });
+  [fComp, fCat, fType, fSnap].forEach(function(el){ el.addEventListener("change", apply); });
+  fSort.addEventListener("change", function(){ sortRows(); apply(); });
+  $$("#fSev .chip").forEach(function(c){
+    c.addEventListener("click", function(){ var s = c.getAttribute("data-sev"); sevOn[s] = !sevOn[s]; c.classList.toggle("on", sevOn[s]); apply(); });
+  });
+  function resetFilters(){
+    fComp.value = ""; fCat.value = ""; fType.value = ""; fText.value = ""; fSnap.checked = false;
+    $$("#fSev .chip").forEach(function(c){ sevOn[c.getAttribute("data-sev")] = true; c.classList.add("on"); });
+    if (fSort.value !== "default") { fSort.value = "default"; sortRows(); }
+    apply();
+  }
+  $("#resetF").addEventListener("click", resetFilters);
+
+  // Per-row details
+  function setX(id, open){
+    var x = extra[id]; if (!x) return;
+    x.hidden = !open;
+    var b = document.querySelector('button[data-x="' + id + '"]'); if (b) b.textContent = open ? "details \u25BE" : "details \u25B8";
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest("button[data-x]") : null;
+    if (b) { var id = b.getAttribute("data-x"); setX(id, extra[id] && extra[id].hidden); }
+  });
+  var allOpen = false;
+  $("#expandAll").addEventListener("click", function(ev){
+    allOpen = !allOpen;
+    Object.keys(extra).forEach(function(id){ setX(id, allOpen); });
+    ev.target.textContent = allOpen ? "Collapse details" : "Expand details";
+  });
+
+  // Jump links from summary cards / matrix cells
+  $$("[data-jump-comp]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var ev = $("#evidence"); if (ev) ev.open = true;
+      fComp.value = a.getAttribute("data-jump-comp"); apply();
+    });
+  });
+  // Open collapsed sections containing an anchored target
+  function openTarget(){
+    var h = location.hash.slice(1); if (!h) return;
+    var el = document.getElementById(h); if (!el) return;
+    var d = el.tagName === "DETAILS" ? el : el.closest("details");
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest("details") : null; }
+    if (el.classList && el.classList.contains("hidden")) { resetFilters(); el.scrollIntoView(); }
+  }
+  window.addEventListener("hashchange", openTarget); openTarget();
+
+  // Agreement table filters
+  var aS = $("#agreeSearch"), aSh = $("#agreeShared");
+  function agree(){
+    var q = (aS.value || "").toLowerCase(), sh = aSh.checked;
+    $$("#agreeTable tbody tr").forEach(function(r){
+      var ok = (!q || (r.getAttribute("data-search") || "").indexOf(q) >= 0) && (!sh || num(r, "data-count") >= 2);
+      r.style.display = ok ? "" : "none";
+    });
+  }
+  if (aS && aSh) { aS.addEventListener("input", agree); aSh.addEventListener("change", agree); }
+
+  apply();
+})();
+</script>
+</body>
+</html>

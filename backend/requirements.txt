@@ -1,0 +1,17 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pydantic>=2.6
+PyMuPDF>=1.24
+pikepdf>=8.0
+pdfplumber>=0.11
+numpy>=1.26
+opencv-python-headless>=4.9
+Pillow>=10.0
+scikit-image>=0.22
+Jinja2>=3.1
+reportlab>=4.0
+pytest>=8.0
+httpx>=0.27
+# optional: pytesseract>=0.3.10 (plus the Tesseract binary on PATH) for OCR fallback.
+# All OCR code degrades gracefully when it is missing.
