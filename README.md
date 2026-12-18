@@ -319,3 +319,7 @@ Delete a job via the UI/`DELETE /api/jobs/{id}` or simply remove its folder.
 | Port 8000 in use | `uvicorn app.main:app --port 8010` and update `frontend/vite.config.ts` proxy |
 | PDF report characters shown as `?` | no Unicode TTF found; install DejaVu fonts (Linux) — Windows Arial is used automatically |
 | PDF.js worker error in the browser | run `npm install` again; the worker is loaded from `pdfjs-dist/build/pdf.worker.min.mjs` |
+
+## License
+
+Released under the [MIT License](LICENSE).
