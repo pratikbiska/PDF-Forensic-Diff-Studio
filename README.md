@@ -1,4 +1,6 @@
-# PDF Forensic Comparator
+<h1 align="center">
+  <img src="docs/assets/logo.svg" alt="PDF Forensic Diff Studio" width="720">
+</h1>
 
 A **local-first forensic PDF comparison tool**. Upload two or more PDFs, pick a
 baseline, and get an evidence-backed report of *every* difference between them —
